@@ -1,7 +1,7 @@
 {
   "name": "tds-content",
   "version": "0.1.0",
-  "description": "Ratgeber-Artikel und Shop-Produkte von Tracht Digital als Entwürfe anlegen und bearbeiten, über den MCP-Server der TDS-API.",
+  "description": "Ratgeber-Artikel und Shop-Produkte von Tracht Digital als Entwürfe anlegen und bearbeiten, Veröffentlichtes auf Auftrag live korrigieren, über den MCP-Server der TDS-API.",
   "author": {
     "name": "Tracht Digital Solutions"
   },
