@@ -10,7 +10,7 @@
     {
       "name": "tds-content",
       "source": "./plugins/tds-content",
-      "description": "Ratgeber-Artikel und Shop-Produkte von Tracht Digital als Entwürfe anlegen und bearbeiten."
+      "description": "Ratgeber-Artikel und Shop-Produkte von Tracht Digital als Entwürfe anlegen und bearbeiten, Veröffentlichtes auf Auftrag live korrigieren."
     }
   ]
 }

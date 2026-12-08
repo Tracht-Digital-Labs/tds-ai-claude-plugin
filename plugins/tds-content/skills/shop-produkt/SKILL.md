@@ -1,12 +1,13 @@
 ---
 name: shop-produkt
-description: Ein Produkt oder eine Leistung für den Shop von Tracht Digital (shop.tracht-digital.de) beschreiben und als Entwurf anlegen oder überarbeiten. Verwenden, wenn ein Shop-Produkt, ein Leistungspaket oder eine Produktbeschreibung angelegt oder geändert werden soll.
+description: Ein Produkt oder eine Leistung für den Shop von Tracht Digital (shop.tracht-digital.de) beschreiben und als Entwurf anlegen oder überarbeiten, oder ein freigegebenes Produkt auf ausdrücklichen Auftrag live korrigieren. Verwenden, wenn ein Shop-Produkt, ein Leistungspaket oder eine Produktbeschreibung angelegt oder geändert werden soll.
 ---
 
-# Shop-Produkt als Entwurf
+# Shop-Produkt
 
-Die Werkzeuge des MCP-Servers `tds` legen Produkte nur als Entwurf an und ändern nur
-Entwürfe. Freigabe, Preise und Angebote bleiben im Admin-Panel.
+Neue Produkte entstehen als Entwurf, `shop_update_product` ändert nur Entwürfe. Ein
+freigegebenes Produkt ändert nur `shop_update_published`, und das ist sofort live (siehe
+unten). Freigabe, Preise und Angebote bleiben in jedem Fall im Admin-Panel.
 
 ## Ablauf
 
@@ -17,6 +18,20 @@ Entwürfe. Freigabe, Preise und Angebote bleiben im Admin-Panel.
    Felder senden, die sich ändern.
 4. `shop_check_product` aufrufen und dem Nutzer nennen, was zur Freigabe noch fehlt
    (oft der Preis, der im Panel gesetzt wird).
+
+## Freigegebene Produkte überarbeiten
+
+`shop_update_published` ändert eine Sprachfassung eines freigegebenen Produkts sofort im
+Shop. Status, Preise und Angebote bleiben. Das Werkzeug braucht einen Token mit dem Recht
+„Veröffentlichte bearbeiten“ und lehnt Entwürfe ab (dafür `shop_update_product`).
+
+1. Nur auf ausdrücklichen Auftrag des Nutzers, etwa „korrigiere die Beschreibung im
+   Shop“. Ein Auftrag zum Schreiben oder Überarbeiten allein reicht nicht.
+2. Das Produkt mit `shop_get_product` lesen.
+3. Dem Nutzer jede Änderung zeigen: Feld, bisheriger und neuer Text. Erst nach seinem
+   Ja speichern.
+4. Nur die Felder senden, die sich ändern, mit `lang` für die Sprachfassung.
+5. Danach `shop_check_product` aufrufen und nennen, ob das Produkt vollständig bleibt.
 
 ## Felder
 

@@ -1,7 +1,7 @@
 # AGENTS.md — tds-ai-claude-plugin
 
 Claude Code marketplace `tracht-digital` with the plugin `tds-content`: an MCP connection to
-`https://api.tracht-digital.de/mcp` (tools from `tds-ext-ai-pkg`) and two writing skills.
+`https://api.tracht-digital.de/mcp` (tools from `tds-ext-ai-pkg`) and two writing skills. Drafts by default; the skills use `*_update_published` only on an explicit request and after showing the change.
 
 ## Commands
 

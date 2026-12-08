@@ -1,13 +1,13 @@
 ---
 name: ratgeber-artikel
-description: Einen Artikel für den Ratgeber von Tracht Digital (blog.tracht-digital.de) schreiben oder überarbeiten und als Entwurf speichern. Verwenden, wenn ein Blog- oder Ratgeber-Artikel angelegt, umgeschrieben oder ergänzt werden soll.
+description: Einen Artikel für den Ratgeber von Tracht Digital (blog.tracht-digital.de) als Entwurf schreiben oder überarbeiten, oder einen veröffentlichten Artikel auf ausdrücklichen Auftrag live korrigieren. Verwenden, wenn ein Blog- oder Ratgeber-Artikel angelegt, umgeschrieben, ergänzt oder aktualisiert werden soll.
 ---
 
-# Ratgeber-Artikel als Entwurf
+# Ratgeber-Artikel
 
-Die Werkzeuge des MCP-Servers `tds` speichern nur Entwürfe. Veröffentlicht wird im
-Admin-Panel. Ein bereits veröffentlichter Artikel wird nicht verändert; dafür einen neuen
-Entwurf unter neuer Adresse vorschlagen oder auf das Panel verweisen.
+Neue Artikel und Überarbeitungen entstehen als Entwurf; veröffentlicht wird im
+Admin-Panel. Einen bereits veröffentlichten Artikel ändert nur `blog_update_published`,
+und das ist sofort live (siehe unten).
 
 ## Ablauf
 
@@ -18,6 +18,22 @@ Entwurf unter neuer Adresse vorschlagen oder auf das Panel verweisen.
    englische Fassung nur auf Wunsch, mit eigener, englischer Adresse.
 4. Dem Nutzer Adresse, Titel und den Hinweis nennen, dass der Entwurf im Panel geprüft und
    veröffentlicht wird.
+
+## Veröffentlichte Artikel überarbeiten
+
+`blog_update_published` ändert einen veröffentlichten Artikel sofort auf der Seite. Er
+bleibt veröffentlicht, Adresse und Datum bleiben. Das Werkzeug braucht einen Token mit dem
+Recht „Veröffentlichte bearbeiten“ und lehnt Entwürfe ab (dafür `blog_save_draft`).
+
+1. Nur auf ausdrücklichen Auftrag des Nutzers, etwa „korrigiere den veröffentlichten
+   Artikel“. Ein Auftrag zum Schreiben oder Überarbeiten allein reicht nicht; im Zweifel
+   als Entwurf unter neuer Adresse vorschlagen.
+2. Den Artikel mit `blog_get_post` lesen.
+3. Dem Nutzer jede Änderung zeigen: Feld, bisheriger und neuer Text. Erst nach seinem
+   Ja speichern.
+4. Nur die Felder senden, die sich ändern; der Rest bleibt erhalten. Jede Sprachfassung
+   ist ein eigener Aufruf mit `lang`.
+5. Danach die Adresse nennen, unter der die Änderung live ist.
 
 ## Felder
 
