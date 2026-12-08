@@ -1,0 +1,54 @@
+name: Release
+
+# Manual only. Bumps the plugin version, commits, tags and creates a GitHub
+# release. Claude Code reads the plugin from `main`; the version tells users
+# with `/plugin update` that something changed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+      first:
+        description: Release the current version without bumping (first release)
+        type: boolean
+        default: false
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: node scripts/check.mjs
+      - name: Bump, tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=plugins/tds-content/.claude-plugin/plugin.json
+          if [ "${{ inputs.first }}" != "true" ]; then
+            node -e "const fs=require('fs');const j=JSON.parse(fs.readFileSync('$f','utf8'));const p=j.version.split('.').map(Number);const b='${{ inputs.bump }}';if(b==='major'){p[0]++;p[1]=0;p[2]=0}else if(b==='minor'){p[1]++;p[2]=0}else{p[2]++}j.version=p.join('.');fs.writeFileSync('$f',JSON.stringify(j,null,2)+'\n')"
+          fi
+          v=$(node -p "require('./$f').version")
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet; then
+            git commit -am "release: v$v"
+            git push origin HEAD:main
+          fi
+          git tag -a "v$v" -m "release v$v"
+          git push origin "v$v"
+          gh release create "v$v" --title "tds-content v$v" --generate-notes

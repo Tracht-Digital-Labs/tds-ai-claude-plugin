@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "tds": {
+      "type": "http",
+      "url": "https://api.tracht-digital.de/mcp",
+      "headers": {
+        "Authorization": "Bearer ${TDS_API_TOKEN}"
+      }
+    }
+  }
+}

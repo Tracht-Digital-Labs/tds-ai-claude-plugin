@@ -1,0 +1,16 @@
+{
+  "name": "tracht-digital",
+  "owner": {
+    "name": "Tracht Digital Solutions"
+  },
+  "metadata": {
+    "description": "Claude-Code-Plugins von Tracht Digital Solutions."
+  },
+  "plugins": [
+    {
+      "name": "tds-content",
+      "source": "./plugins/tds-content",
+      "description": "Ratgeber-Artikel und Shop-Produkte von Tracht Digital als Entwürfe anlegen und bearbeiten."
+    }
+  ]
+}
