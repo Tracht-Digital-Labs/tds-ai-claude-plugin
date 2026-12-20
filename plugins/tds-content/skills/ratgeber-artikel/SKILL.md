@@ -44,6 +44,15 @@ Recht „Veröffentlichte bearbeiten“ und lehnt Entwürfe ab (dafür `blog_sav
 - `meta_description`: höchstens 160 Zeichen, eine konkrete Aussage.
 - `body`: Markdown, Zwischenüberschriften ab `##`, der erste Absatz beantwortet die
   Frage des Titels.
+- `short_answer`: die Antwort auf den Titel in zwei bis drei Sätzen, mit ihren Bedingungen,
+  höchstens 400 Zeichen. Steht über dem Text. Ein Link zur Leistung im Shop ist erlaubt,
+  ein Preis nicht: den Ab-Preis zeigt der Kasten „Passende Leistung“.
+- `related_product`: Slug einer eigenen Leistung aus `shop_list_products`, in der Sprache des
+  Artikels, nur wenn sie zum Thema passt. Ohne passende Leistung weglassen; dann steht dort
+  der allgemeine Kontaktkasten.
+- `faq`: drei bis vier echte Fragen von Lesern, höchstens sechs. Jede Antwort beginnt mit der
+  Antwort. Steht am Artikelende und wird als `FAQPage` markiert; denselben Inhalt nicht
+  zusätzlich als Abschnitt „## Häufige Fragen“ in den `body` schreiben.
 
 ## Sprache
 
