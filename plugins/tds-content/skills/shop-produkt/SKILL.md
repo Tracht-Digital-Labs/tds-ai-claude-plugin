@@ -53,8 +53,8 @@ Shop. Status, Preise und Angebote bleiben. Das Werkzeug braucht einen Token mit 
 - Deutsch zuerst, Kunden mit „Sie“ ansprechen.
 - **Kein Satz beginnt mit „Ich“.** Umstellen oder das Ergebnis zum Subjekt machen:
   „Ihre Webseite wird auf Ladezeit geprüft.“
-- Das Unternehmen heißt Tracht Digital Solutions, **mit Sitz in Schwarzenbek bei
-  Hamburg** (nie „aus Schwarzenbek“).
+- Das Unternehmen heißt Tracht Digital Solutions, **mit Sitz nahe Hamburg**. Nie „Schwarzenbek bei Hamburg“;
+  wo ein konkreter Ort gebraucht wird (Adresse, Impressum), nur „Schwarzenbek“.
 - Keine leeren Wörter (maßgeschneidert, ganzheitlich, nahtlos, innovativ, Mehrwert),
   keine Gedankenstriche als Rhythmus, keine erfundenen Zahlen, Kunden oder Bewertungen.
 - Preise nie in den Text schreiben: der Preis kommt aus dem Angebot im Panel.
