@@ -58,8 +58,8 @@ Recht „Veröffentlichte bearbeiten“ und lehnt Entwürfe ab (dafür `blog_sav
 
 - Deutsch zuerst, Leser mit „Sie“ ansprechen.
 - **Kein Satz beginnt mit „Ich“.** Umstellen: „Wo der Engpass liegt, sage ich Ihnen.“
-- Das Unternehmen heißt Tracht Digital Solutions, **mit Sitz in Schwarzenbek bei
-  Hamburg** (nie „aus Schwarzenbek“).
+- Das Unternehmen heißt Tracht Digital Solutions, **mit Sitz nahe Hamburg**. Nie „Schwarzenbek bei Hamburg“;
+  wo ein konkreter Ort gebraucht wird (Adresse, Impressum), nur „Schwarzenbek“.
 - Keine leeren Wörter: maßgeschneidert, ganzheitlich, nahtlos, innovativ, Mehrwert,
   auf Augenhöhe, mit Leidenschaft. Stattdessen sagen, was passiert und was danach da ist.
 - Keine Dreierreihen aus Reflex, keine Gedankenstriche als Rhythmus (Punkt, Doppelpunkt

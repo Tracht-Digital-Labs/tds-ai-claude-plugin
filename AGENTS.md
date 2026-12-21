@@ -13,5 +13,5 @@ node scripts/check.mjs   # marketplace, plugin.json, .mcp.json, skill frontmatte
 
 - The token comes from `TDS_API_TOKEN` in the user's environment. Never commit a token.
 - Tools are defined in `tds-ext-ai-pkg` only; skills describe how to write, not what a tool does.
-- Skills carry the house copy rules: German first, no sentence opens with "Ich", "mit Sitz in Schwarzenbek bei Hamburg", the TDS quality standard (`tds-ops/standards/quality.md`).
+- Skills carry the house copy rules: German first, no sentence opens with "Ich", "mit Sitz nahe Hamburg" (never "Schwarzenbek bei Hamburg"; a concrete place is just "Schwarzenbek"), the TDS quality standard (`tds-ops/standards/quality.md`).
 - Versions move via the Release workflow only.
